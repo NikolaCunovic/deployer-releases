@@ -1,12 +1,13 @@
 # Deployer
 
-A small Windows app for deploying with Flux CD: it lists the Deployments in a GitLab deployments repo with their image tags, lets you pick a new tag from the GitLab container registry, and commits the change to the branch Flux watches.
+A small Windows app for deploying with Flux CD: it lists the Deployments in a GitLab deployments repo with their image tags, lets you pick a new tag from the GitLab container registry, and commits the change to the branch Flux watches. It also handles docker compose repos whose image tags live in one env file.
 
 **[Download Deployer.exe](https://github.com/NikolaCunovic/deployer-releases/releases/latest/download/Deployer.exe)** (Windows 10 and 11, always the newest version)
 
 ## What it does
 
 - Lists every Deployment (and StatefulSet / DaemonSet) in a folder of the repo, grouped by app folder, with each container's image and tag.
+- **Docker connections**: for a docker compose repo where every image tag sits in one env file (lines like `APP=registry/group/app:1.2`), it lists each image line and changes only its tag, for a tool like doco-cd to redeploy.
 - Click a tag to pick another one from the GitLab container registry, or type one.
 - Changes several apps at once and shows exactly what will change (a diff of each `image:` line) before committing them all in one commit.
 - Changes only the tag. The rest of each file stays exactly as it was.
@@ -21,7 +22,7 @@ A small Windows app for deploying with Flux CD: it lists the Deployments in a Gi
 2. Put it in a folder where it can stay, for example `C:\Users\<you>\Apps\Deployer\`.
 3. Run it. Windows may show **"Windows protected your PC"**: click **More info**, then **Run anyway**. This appears because the app isn't signed with a paid certificate.
 4. In GitLab, create a personal access token (**Preferences › Access tokens**) with the scopes **api** and **read_registry**.
-5. In Deployer, choose **Add connection**: a name (for example Test), your GitLab address, the deployments project, the branch, and the folder that holds the manifests. Paste the token and click **Test**.
+5. In Deployer, choose **Add connection**: a name (for example Test), your GitLab address, the deployments project, the branch, and the folder that holds the manifests (for a docker compose repo choose **Docker (env file)** and enter the env file instead). Paste the token and click **Test**.
 
 ## Your data stays on your PC
 
